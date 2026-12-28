@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "gogetit",
+  "version": "1.0.0",
+  "description": "Send links and media found on a page to your own gogetit download server.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "gogetit@gogetit.invalid",
+      "strict_min_version": "115.0"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "gogetit",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "scripts": ["common.js", "background.js"]
+  },
+  "permissions": ["contextMenus", "storage", "cookies", "webRequest", "activeTab"],
+  "host_permissions": ["<all_urls>"]
+}

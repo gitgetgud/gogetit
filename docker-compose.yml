@@ -1,0 +1,24 @@
+services:
+  gogetit:
+    build: .
+    image: gogetit
+    container_name: gogetit
+    restart: unless-stopped
+    # Run as the owner of ./downloads so finished files belong to you.
+    # Create the folder first:  mkdir -p downloads
+    user: "${PUID:-1000}:${PGID:-1000}"
+    ports:
+      # Reachable on every interface of the host, including the Tailscale one.
+      # To expose it on the tailnet only, bind to the host's Tailscale address:
+      #   - "100.x.y.z:8080:8080"
+      - "8080:8080"
+    volumes:
+      - ./downloads:/downloads
+      - gogetit-data:/data
+    environment:
+      # GOGETIT_PASSWORD: "change-me"   # ask for a password in the web UI
+      GOGETIT_MAX_CONCURRENT: "3"       # downloads at once (initial value)
+      GOGETIT_CONNECTIONS: "1"          # default connections per download (initial value)
+
+volumes:
+  gogetit-data:

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<title>gogetit</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body class="popup">
+
+<header>
+  <strong>gogetit</strong>
+  <span id="status" class="status">Checking…</span>
+  <button type="button" id="open-options" class="link" title="Options">Options</button>
+</header>
+
+<section id="unpaired" hidden>
+  <p>This browser is not paired with a gogetit server yet.</p>
+  <button type="button" id="pair-now" class="primary">Set up pairing</button>
+</section>
+
+<section id="main" hidden>
+  <div class="row">
+    <button type="button" id="send-tab" class="primary grow">Send this tab's address</button>
+    <label class="inline" title="Parallel connections for downloads sent from here">
+      <span>Connections</span>
+      <select id="connections">
+        <option value="">Default</option>
+        <option>1</option><option>2</option><option>4</option><option>8</option><option>16</option>
+      </select>
+    </label>
+  </div>
+  <p id="message" class="message" role="status" hidden></p>
+
+  <h2>Media found on this page</h2>
+  <ul id="media" class="list"></ul>
+  <p id="media-empty" class="muted">Nothing detected yet. Start playing the video or audio, then look here again. Streams split into many small pieces (HLS/DASH) are not supported.</p>
+
+  <h2>On the server</h2>
+  <ul id="downloads" class="list"></ul>
+  <p id="downloads-empty" class="muted">No active downloads.</p>
+
+  <footer>
+    <a id="open-ui" href="#" target="_blank" rel="noreferrer">Open gogetit</a>
+  </footer>
+</section>
+
+<script src="common.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>gogetit</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M16 7v12m0 0l-5.5-5.5M16 19l5.5-5.5M9 24.5h14' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor" class="logo-bg"/><path d="M16 7v12m0 0l-5.5-5.5M16 19l5.5-5.5M9 24.5h14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1>gogetit</h1>
+  </div>
+  <p class="stats" id="stats" aria-live="off">Idle</p>
+  <nav>
+    <button type="button" id="btn-devices">Extensions</button>
+    <button type="button" id="btn-settings">Settings</button>
+    <button type="button" id="btn-logout" hidden>Log out</button>
+  </nav>
+</header>
+
+<p class="banner" id="offline" hidden>Connection to the server lost. Reconnecting…</p>
+
+<main>
+  <form id="add-form" class="card">
+    <label for="add-urls" class="label">Add downloads</label>
+    <textarea id="add-urls" rows="3" spellcheck="false" autocomplete="off" placeholder="Paste direct file links, one per line"></textarea>
+    <div class="row">
+      <label class="field">
+        <span>Connections</span>
+        <select id="add-connections">
+          <option value="">Default</option>
+          <option>1</option><option>2</option><option>4</option><option>8</option><option>16</option>
+        </select>
+      </label>
+      <label class="field grow">
+        <span>Subfolder <small>(optional)</small></span>
+        <input id="add-folder" type="text" autocomplete="off" maxlength="120">
+      </label>
+      <button type="submit" class="primary">Download</button>
+    </div>
+    <p class="error" id="add-error" role="alert" hidden></p>
+  </form>
+
+  <section>
+    <div class="list-head">
+      <h2>Downloads</h2>
+      <button type="button" id="btn-clear" hidden>Clear finished</button>
+    </div>
+    <ul id="jobs" class="jobs"></ul>
+    <p class="empty" id="empty">Nothing queued yet. Paste a link above, or send one from the browser extension.</p>
+  </section>
+</main>
+
+<dialog id="dlg-devices">
+  <form method="dialog" class="dlg-head">
+    <h2>Browser extensions</h2>
+    <button class="icon" aria-label="Close">✕</button>
+  </form>
+  <div class="dlg-body">
+    <div id="pair-idle">
+      <p>Pair a browser to send links and detected media to this server.</p>
+      <button type="button" class="primary" id="btn-pair">Pair a browser</button>
+    </div>
+    <div id="pair-active" hidden>
+      <ol class="steps">
+        <li>Open the gogetit extension's options.</li>
+        <li>Enter this server address:
+          <div class="copyline"><code id="pair-server"></code><button type="button" id="btn-copy-server">Copy</button></div>
+        </li>
+        <li>Enter this one-time code:
+          <div class="code" id="pair-code" aria-live="polite"></div>
+          <p class="muted" id="pair-expiry"></p>
+        </li>
+      </ol>
+    </div>
+    <p class="success" id="pair-done" hidden></p>
+    <p class="error" id="pair-error" role="alert" hidden></p>
+
+    <h3>Paired browsers</h3>
+    <ul id="devices" class="devices"></ul>
+    <p class="muted" id="devices-empty">No browser is paired yet.</p>
+  </div>
+</dialog>
+
+<dialog id="dlg-settings">
+  <form method="dialog" class="dlg-head">
+    <h2>Settings</h2>
+    <button class="icon" aria-label="Close">✕</button>
+  </form>
+  <form id="settings-form" class="dlg-body">
+    <label class="field">
+      <span>Downloads at the same time</span>
+      <input id="set-concurrent" type="number" min="1" max="20" required>
+    </label>
+    <label class="field">
+      <span>Default connections per download</span>
+      <input id="set-connections" type="number" min="1" max="16" required>
+      <small>Used when a download does not pick its own. 1 means a single stream.</small>
+    </label>
+    <label class="field">
+      <span>Speed limit in KiB/s</span>
+      <input id="set-limit" type="number" min="0" step="1" required>
+      <small>Shared by all downloads. 0 means unlimited.</small>
+    </label>
+    <p class="error" id="settings-error" role="alert" hidden></p>
+    <div class="dlg-actions">
+      <button type="submit" class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-login">
+  <form id="login-form" class="dlg-body">
+    <h2>gogetit</h2>
+    <label class="field">
+      <span>Password</span>
+      <input id="login-password" type="password" autocomplete="current-password" required>
+    </label>
+    <p class="error" id="login-error" role="alert" hidden></p>
+    <div class="dlg-actions">
+      <button type="submit" class="primary">Log in</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

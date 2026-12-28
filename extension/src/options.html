@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>gogetit options</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body class="options">
+<main>
+  <h1>gogetit</h1>
+
+  <section id="paired" class="card" hidden>
+    <h2>Paired</h2>
+    <p>This browser sends downloads to <strong id="paired-server"></strong> as <strong id="paired-name"></strong>.</p>
+    <div class="row">
+      <button type="button" id="test">Test connection</button>
+      <a id="open-ui" class="button" target="_blank" rel="noreferrer">Open gogetit</a>
+      <button type="button" id="unpair" class="danger">Unpair</button>
+    </div>
+    <p id="paired-message" class="message" role="status" hidden></p>
+  </section>
+
+  <form id="pair-form" class="card" hidden>
+    <h2>Pair with your server</h2>
+    <p class="muted">Open the gogetit web page on your server, choose <em>Extensions</em>, then <em>Pair a browser</em>. It shows the address and a one-time code to enter here.</p>
+    <label class="field">
+      <span>Server address</span>
+      <input id="server" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="http://my-server.tailnet-name.ts.net:8080" required>
+    </label>
+    <label class="field">
+      <span>One-time pairing code</span>
+      <input id="code" type="text" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="ABCD-EFGH" maxlength="12" required>
+    </label>
+    <label class="field">
+      <span>Name for this browser</span>
+      <input id="name" type="text" autocomplete="off" maxlength="64" required>
+    </label>
+    <div class="row">
+      <button type="submit" class="primary">Pair</button>
+    </div>
+    <p id="pair-message" class="message" role="status" hidden></p>
+  </form>
+
+  <section class="card">
+    <h2>Preferences</h2>
+    <label class="field">
+      <span>Connections for right-click downloads</span>
+      <select id="menu-connections">
+        <option value="">Default (decided by the server)</option>
+        <option value="1">1 (single stream)</option>
+        <option>2</option><option>4</option><option>8</option><option>16</option>
+      </select>
+      <small>How many parallel connections a download uses. It is set when the download is created and cannot be changed afterwards. The popup has its own selector.</small>
+    </label>
+    <label class="check">
+      <input id="send-cookies" type="checkbox">
+      <span>Send the site's cookies with each download</span>
+    </label>
+    <small>Needed for files that only download while you are logged in. The cookies go to your gogetit server only and are forgotten when the download ends.</small>
+    <p id="access-note" class="message error" hidden>Access to websites was not granted, so media detection and cookies will not work. <button type="button" id="grant" class="link">Grant access</button></p>
+  </section>
+</main>
+<script src="common.js"></script>
+<script src="options.js"></script>
+</body>
+</html>
